@@ -657,6 +657,9 @@ footer .altlogo{height:64px;width:auto;max-width:210px;object-fit:contain;border
 
   // form
   var f=document.getElementById('form'), ok=document.getElementById('tamam'), DEMO=false, URL2="", WA="905050668990";
+  // sayaç: giriş + form adedi (sayac.oxerom.com.tr). Kişi bilgisi gitmez. Kendi tarayıcını saydırmamak için adresi bir kez #sayma ile aç.
+  var say=function(t){try{if(DEMO||navigator.webdriver||location.protocol!=='https:'||localStorage.getItem('sayma'))return;navigator.sendBeacon('https://sayac.oxerom.com.tr/s',t)}catch(e){}};
+  try{if(location.hash==='#sayma')localStorage.setItem('sayma','1');if(!sessionStorage.getItem('sy')){sessionStorage.setItem('sy','1');say('giris')}}catch(e){}
   if(f)f.addEventListener('submit',function(e){
     e.preventDefault();
     var ad=f.ad.value.trim(), tel=f.telefon.value.replace(/\D/g,'');
@@ -664,6 +667,7 @@ footer .altlogo{height:64px;width:auto;max-width:210px;object-fit:contain;border
     var v={ad:ad,telefon:f.telefon.value,gun:[].map.call(f.querySelectorAll('[name=gun]:checked'),function(x){return x.value}),
       saat:[].map.call(f.querySelectorAll('[name=saat]:checked'),function(x){return x.value}),
       seviye:(f.querySelector('[name=seviye]:checked')||{}).value||'',not:f.not.value};
+    say('form');
     var bitir=function(){[].forEach.call(f.querySelectorAll('label,fieldset,button'),function(x){x.style.display='none'});ok.className='tamam tam acik';};
     if(WA){
       var NL=String.fromCharCode(10), m='Merhaba, web sitenizden randevu almak istiyorum.'+NL+'Ad: '+v.ad+NL+'Telefon: '+v.telefon;
