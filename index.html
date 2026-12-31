@@ -149,6 +149,15 @@ h2{font-size:clamp(32px,4.2vw,52px);font-weight:800;letter-spacing:-.015em}
 @media (min-width:761px){.cizim .kusak.bas .icerik{padding-right:min(46vw,640px)}}
 @media (max-width:760px){
   .kaydirmali .kusak.bas .icerik{padding-bottom:110px} /* alt bar bilgi satırını örtmesin */
+  /* 31.12: telefonda giriş ilk ekrana sığmıyordu, düğmeler alt barın altında kalıyordu */
+  .kaydirmali .kusak.bas .reformer{display:none}
+  .kaydirmali .kusak.bas .dugme.beyaz{display:none} /* WhatsApp alt barda zaten var */
+  .kaydirmali .kusak.bas p.alt{font-size:15px;line-height:1.45;margin-bottom:18px}
+  .kaydirmali .kusak.bas .icerik{padding-top:96px}
+}
+@media (max-width:760px) and (max-height:620px){ /* küçük telefon (iPhone SE): bilgi satırı aşağıda iletişim bölümünde var */
+  .kaydirmali .kusak.bas .bilgi{display:none}
+  .kaydirmali .kusak.bas .icerik{padding-bottom:86px}
   .cizim .kusak.orta{align-items:flex-end;justify-content:center;text-align:center;padding:0 22px 16vh}
   .cizim .kusak.orta::before{background:linear-gradient(to top,rgba(17,24,25,.8),rgba(17,24,25,0) 58%)}
 }
@@ -281,7 +290,7 @@ footer .altlogo{height:64px;width:auto;max-width:210px;object-fit:contain;border
 </style>
 
 <style>/* bu sayfaya özel */
-@media (max-width:640px){ .ust .logo{max-height:36px !important;} .hero{padding-top:88px !important;} .hero h1{margin-top:16px !important;} }</style>
+@media (max-width:640px){ .ust .logo{max-height:36px !important;} .hero{padding-top:88px !important;} .hero.kaydirmali{padding-top:0 !important;} /* 31.12: yapışkan sahneyi 88px aşağı itip alt kısmını ekran dışına atıyordu */ .hero h1{margin-top:16px !important;} }</style>
 </head>
 <body>
 
